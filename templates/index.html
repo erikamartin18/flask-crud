@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Básico Flask</title>
+</head>
+<body>
+    <h1>Lista de Items</h1>
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Nuevo item" required>
+        <button type="submit">Agregar</button>
+    </form>
+    <ul>
+        {% for item in items %}
+        <li>{{ item.name }} <a href="/delete/{{ item.id }}">Eliminar</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
